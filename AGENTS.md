@@ -37,8 +37,8 @@ propose a change to this file instead of silently diverging.
 `No Abnormality Reported` is never combined with labels 1–3.
 
 ## Architecture
-- Static site, no build step, **zero dependencies**. Deployable as a Render
-  **Static Site** with publish directory `public`.
+- Static site, no build step, **zero dependencies**. Deployed on GitHub Pages
+  (`gh-pages` branch = contents of `public/`); also deployable as a Render Static Site.
 - **Must work by double-clicking `public/index.html` (file://)**. Therefore:
   no ES modules, no `fetch`, no JSON loading in the browser. Every browser
   file is a classic script that attaches to one global namespace:
@@ -51,8 +51,9 @@ propose a change to this file instead of silently diverging.
   4. `public/js/engine/classifier.js`  — classifyNote, compareLabels
   5. `public/js/engine/report.js`      — formatReport
 - Test data = `public/data/test_notes.js` → `MotorLog.TEST_NOTES` (array).
-- UI = `public/index.html`, `public/css/style.css`, `public/js/ui.js`.
-- In-browser test page = `public/tests.html` + `public/js/tests-page.js`
+- UI (V2) = `public/index.html`, `public/css/{tokens,base,components,records}.css`,
+  `public/js/ui/*.js`, `public/js/i18n/*.js`, `public/js/theme.js` (see V2 section).
+- In-browser test page = `public/tests.html` + `public/js/ui/tests-page.js`
   (runs every TEST_NOTES case, shows a Pass/Fail table; no Node needed).
 - Node tests = `tests/*.test.js` (ESM, `npm test` (runs `node --test "tests/*.test.js"`, Node 22+)). They load the
   engine with `tests/load-engine.js`, which evaluates the files above in a

@@ -4,11 +4,26 @@ Evidence-grounded classification of **synthetic** electric-motor maintenance
 notes. SGN210 course prototype, grown out of the A4 "AI-Assisted Prototype
 Challenge" team sheet.
 
-Live demo: `<RENDER_URL>` (fill in after deployment)
+**Live demo:** https://burakcakirer.github.io/motorlog-ai/ (GitHub Pages, `gh-pages` branch = `public/`)
 
 > Prototype only. Synthetic data only. Every output requires human review.
 > MotorLog AI never diagnoses, never gives repair steps and never grants
 > safety clearance.
+
+## V2 — A4 human-in-the-loop workflow
+
+1. **01 · Synthetic note & prompt generator** — 5 exact A4 presets (T1–T5) or a
+   custom note; the evidence-grounded prompt is generated for the AI tool under
+   test. Expected labels follow the A4 **T4a-R** fix (edited preset → custom-note
+   warning, never stale labels).
+2. **02 · Review actual AI output** — paste the real model answer; automatic
+   hints (labels found/missing/extra, quote, human-review statement, unsafe
+   claims) and a rule-based baseline support a **human** AC1–AC6 evaluation.
+3. **03 · V1/V2 test record matrix** — latest verdict per test and version,
+   change indicator, CSV/JSON export, JSON import; stored in `localStorage`.
+
+Also: EN/TR language switcher (default English), light/dark theme, responsive
+layout. Logic audit and traceability to the A4 sheet: [docs/A4_LOGIC_AUDIT.md](docs/A4_LOGIC_AUDIT.md).
 
 ## What it does
 
@@ -55,7 +70,7 @@ Windows setup and deployment guide (Turkish): `docs/KURULUM_VE_YAYIN.md`.
 
 ```text
 AGENTS.md                 contract for team and coding agents (read first)
-public/                   the deployable static site (Render publish dir)
+public/                   the deployable static site (GitHub Pages root; also Render publish dir)
   index.html              app
   tests.html              in-browser test runner
   css/style.css
@@ -64,7 +79,7 @@ public/                   the deployable static site (Render publish dir)
   data/test_notes.js      test set (T1–T5 from A4, T6+ AI draft)
 tests/                    Node tests (node --test)
 docs/                     PRD, tech plan, AI use log, repair log, guides
-render.yaml               Render static-site blueprint
+render.yaml               optional Render static-site blueprint (alternative host)
 ```
 
 ## Team
