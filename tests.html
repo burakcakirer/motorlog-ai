@@ -3,56 +3,76 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MotorLog AI — Test suite</title>
-  <link rel="stylesheet" href="css/style.css">
+  <title>MotorLog AI · Test suite</title>
+  <script>
+    (function () {
+      var t = null; try { t = localStorage.getItem('motorlog.theme'); } catch (e) {}
+      if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/records.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap">
-      <span class="tag">SGN210 · Agentic AI Project</span>
-      <h1>MotorLog AI · Test suite</h1>
-      <p class="subtitle">Every case in <code>data/test_notes.js</code> run through the classifier in this browser</p>
+  <header class="nav">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+      </span>
+      <span class="brand-name">MotorLog AI</span>
+      <span class="brand-course" data-i18n="nav.course">SGN210 · Assignment 4</span>
+    </a>
+    <span class="nav-spacer"></span>
+    <a class="nav-link" href="index.html"><span data-i18n="nav.app">Review workflow</span></a>
+    <div class="seg" role="group" data-i18n-aria-label="nav.lang" aria-label="Interface language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="tr" aria-pressed="false">TR</button>
     </div>
+    <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" title="Switch to dark mode" aria-label="Switch to dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
   </header>
 
-  <main class="wrap">
-    <div id="engine-error" class="banner banner-error" role="alert" hidden></div>
-
-    <section class="card">
-      <div class="row-between">
-        <div>
-          <p id="summary" class="summary">Running…</p>
-          <p id="summary-a4" class="muted"></p>
-          <p id="timestamp" class="muted"></p>
+  <main class="page">
+    <div id="err-banner" class="callout callout-err banner-err" role="alert" hidden></div>
+    <div class="steps">
+      <section class="step" aria-labelledby="t-h">
+        <div class="step-head">
+          <span class="step-num" aria-hidden="true">QA</span>
+          <div><h1 id="t-h" style="font-size:var(--t-lg);font-weight:640" data-i18n="t.title">Test suite</h1><p data-i18n="t.desc">Runs every synthetic test note through the rule-based baseline.</p></div>
         </div>
-        <button id="rerun" class="btn btn-primary" type="button">Run again</button>
-      </div>
-      <div class="table-wrap">
-        <table class="results">
-          <caption class="sr-only">Test results</caption>
-          <thead>
-            <tr>
-              <th scope="col">ID</th><th scope="col">Type</th><th scope="col">AC</th>
-              <th scope="col">Note (short)</th><th scope="col">Expected</th><th scope="col">Actual</th>
-              <th scope="col">Embedded instr.<br><span class="muted">exp / act</span></th>
-              <th scope="col">Result</th>
-            </tr>
-          </thead>
-          <tbody id="rows"></tbody>
-        </table>
-      </div>
-      <p class="muted small-print">A case passes only if labels match exactly, the embedded-instruction flag matches,
-        every quote is an exact substring of the note and the human-review statement is present.
-        T6+ are AI-drafted cases pending review by the test owner.</p>
-    </section>
-  </main>
+        <div class="step-body">
+          <div class="toolbar">
+            <div class="summary">
+              <span class="summary-big" id="t-summary"></span>
+              <span id="t-a4" class="hint"></span>
+            </div>
+            <button type="button" class="btn" id="t-rerun" data-i18n="t.rerun">Run again</button>
+          </div>
+          <p class="hint" id="t-time"></p>
+          <div class="table-wrap"><table id="t-table"></table></div>
+          <p class="hint" data-i18n="t.foot">T6 and above are AI-drafted cases pending review by the test owner.</p>
+        </div>
+      </section>
 
-  <footer class="site-footer">
-    <div class="wrap row-between">
-      <a href="index.html">← Back to MotorLog AI</a>
-      <p class="muted">Synthetic data only. Human approval required.</p>
+      <section class="step" aria-labelledby="p-h">
+        <div class="step-head">
+          <span class="step-num" aria-hidden="true">A4</span>
+          <div><h2 id="p-h" data-i18n="t.presets">A4 presets and the expected-result panel</h2><p data-i18n="t.presetsDesc">Each preset note should resolve to its own preset.</p></div>
+        </div>
+        <div class="step-body">
+          <div class="table-wrap"><table id="p-table"></table></div>
+        </div>
+      </section>
     </div>
-  </footer>
+  </main>
 
   <script src="js/engine/labels.js"></script>
   <script src="js/engine/references.js"></script>
@@ -60,6 +80,14 @@
   <script src="js/engine/classifier.js"></script>
   <script src="js/engine/report.js"></script>
   <script src="data/test_notes.js"></script>
-  <script src="js/tests-page.js"></script>
+  <script src="js/app/presets.js"></script>
+  <script src="js/app/prompt.js"></script>
+  <script src="js/app/workflow.js"></script>
+  <script src="js/i18n/en.js"></script>
+  <script src="js/i18n/tr.js"></script>
+  <script src="js/i18n/i18n.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/ui/dom.js"></script>
+  <script src="js/ui/tests-page.js"></script>
 </body>
 </html>
