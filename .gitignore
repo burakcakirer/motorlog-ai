@@ -1,0 +1,21 @@
+# Local portable tools (Node, etc.) - kept on D:, never committed
+.tools/
+
+# Dependencies (project has none, kept for safety)
+node_modules/
+
+# Secrets (none are used; never commit them)
+.env
+.env.*
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor settings (uncomment if you do not want to share them)
+# .vscode/

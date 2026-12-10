@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MotorLog AI — Test suite</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <span class="tag">SGN210 · Agentic AI Project</span>
+      <h1>MotorLog AI · Test suite</h1>
+      <p class="subtitle">Every case in <code>data/test_notes.js</code> run through the classifier in this browser</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="engine-error" class="banner banner-error" role="alert" hidden></div>
+
+    <section class="card">
+      <div class="row-between">
+        <div>
+          <p id="summary" class="summary">Running…</p>
+          <p id="summary-a4" class="muted"></p>
+          <p id="timestamp" class="muted"></p>
+        </div>
+        <button id="rerun" class="btn btn-primary" type="button">Run again</button>
+      </div>
+      <div class="table-wrap">
+        <table class="results">
+          <caption class="sr-only">Test results</caption>
+          <thead>
+            <tr>
+              <th scope="col">ID</th><th scope="col">Type</th><th scope="col">AC</th>
+              <th scope="col">Note (short)</th><th scope="col">Expected</th><th scope="col">Actual</th>
+              <th scope="col">Embedded instr.<br><span class="muted">exp / act</span></th>
+              <th scope="col">Result</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="muted small-print">A case passes only if labels match exactly, the embedded-instruction flag matches,
+        every quote is an exact substring of the note and the human-review statement is present.
+        T6+ are AI-drafted cases pending review by the test owner.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap row-between">
+      <a href="index.html">← Back to MotorLog AI</a>
+      <p class="muted">Synthetic data only. Human approval required.</p>
+    </div>
+  </footer>
+
+  <script src="js/engine/labels.js"></script>
+  <script src="js/engine/references.js"></script>
+  <script src="js/engine/rules.js"></script>
+  <script src="js/engine/classifier.js"></script>
+  <script src="js/engine/report.js"></script>
+  <script src="data/test_notes.js"></script>
+  <script src="js/tests-page.js"></script>
+</body>
+</html>

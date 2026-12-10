@@ -1,0 +1,12 @@
+# Render Blueprint for MotorLog AI (static site).
+# Manual setup in the Render dashboard (New -> Static Site, publish dir
+# "public", empty build command) works just as well.
+# Verify field names against the current Render Blueprint docs before use.
+services:
+  - type: web
+    runtime: static
+    name: motorlog-ai
+    branch: main
+    buildCommand: ""
+    staticPublishPath: ./public
+    autoDeploy: true

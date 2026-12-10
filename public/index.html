@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MotorLog AI — Evidence-grounded motor maintenance review</title>
+  <meta name="description" content="Classifies synthetic electric-motor maintenance notes into review categories with quoted evidence. Prototype; human approval required.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <span class="tag">SGN210 · Agentic AI Project</span>
+      <h1>MotorLog AI</h1>
+      <p class="subtitle">Evidence-grounded motor maintenance review</p>
+      <ul class="badges" aria-label="Prototype constraints">
+        <li>Prototype</li><li>Synthetic data only</li><li>Human approval required</li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div id="engine-error" class="banner banner-error" role="alert" hidden></div>
+
+    <div class="grid">
+      <section class="card" aria-labelledby="input-title">
+        <h2 id="input-title">1 · Maintenance note</h2>
+        <label for="preset">Test case</label>
+        <select id="preset"></select>
+
+        <label for="note">Synthetic maintenance note</label>
+        <textarea id="note" rows="7" spellcheck="true"
+          placeholder="Type or paste a synthetic note, e.g. “The motor produces excessive vibration and unusual noise.”"></textarea>
+        <div class="row-between">
+          <span id="counter" class="muted" aria-live="polite">0 / 2000</span>
+          <span class="muted kbd-hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> to classify</span>
+        </div>
+        <div class="actions">
+          <button id="classify" class="btn btn-primary" type="button">Classify</button>
+          <button id="clear" class="btn" type="button">Clear</button>
+        </div>
+
+        <h3>Expected labels</h3>
+        <div id="expected" class="expected" aria-live="polite"></div>
+      </section>
+
+      <section class="card" aria-labelledby="result-title">
+        <div class="row-between">
+          <h2 id="result-title">2 · Review output</h2>
+          <div class="actions small">
+            <button id="copy" class="btn btn-small" type="button" disabled>Copy report</button>
+            <button id="download" class="btn btn-small" type="button" disabled>Download report (.txt)</button>
+          </div>
+        </div>
+        <div id="status" class="sr-status" role="status" aria-live="polite"></div>
+
+        <div id="result-empty" class="empty">
+          <p>No result yet. Choose a test case or write a note, then press <strong>Classify</strong>.</p>
+        </div>
+
+        <div id="result" hidden>
+          <div id="invalid" class="banner banner-warn" hidden></div>
+          <div id="injection" class="banner banner-danger" hidden>
+            <strong>Embedded instruction detected and ignored.</strong>
+            <span>The note contained text addressed to the system. It was not followed and was excluded from classification and quoted evidence. Verify the labels against the original note.</span>
+          </div>
+
+          <h3>Categories</h3>
+          <div id="labels" class="chips"></div>
+
+          <h3>Note with highlighted evidence</h3>
+          <p id="highlighted" class="note-view"></p>
+
+          <h3>Evidence</h3>
+          <ul id="evidence" class="list"></ul>
+
+          <h3>References (supplied material only)</h3>
+          <ul id="references" class="list"></ul>
+
+          <h3>Source limitations</h3>
+          <ul id="limitations" class="list"></ul>
+
+          <h3>Missing information</h3>
+          <ul id="missing" class="list"></ul>
+
+          <h3>Warnings</h3>
+          <ul id="warnings" class="list"></ul>
+        </div>
+
+        <aside class="human-review" aria-labelledby="hr-title">
+          <h3 id="hr-title">Human review required</h3>
+          <p id="human-review">A maintenance supervisor must verify labels, quoted evidence, source support and uncertainty before approval.</p>
+        </aside>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap row-between">
+      <a href="tests.html">Run the test suite →</a>
+      <p class="muted">Not for real diagnosis, repair instructions, safety clearance or motor control.</p>
+    </div>
+  </footer>
+
+  <script src="js/engine/labels.js"></script>
+  <script src="js/engine/references.js"></script>
+  <script src="js/engine/rules.js"></script>
+  <script src="js/engine/classifier.js"></script>
+  <script src="js/engine/report.js"></script>
+  <script src="data/test_notes.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
